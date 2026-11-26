@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrystalHeart — See Through Giving</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crystal: #E8F4F8;
+    --crystal-deep: #B8D8E8;
+    --heart: #C4485B;
+    --heart-soft: #E8899A;
+    --heart-deep: #8B2D3A;
+    --gold: #D4A853;
+    --gold-soft: #F0DEB4;
+    --dark: #1A1A2E;
+    --dark-mid: #2D2D44;
+    --warm-white: #FAFAF7;
+    --text: #2D2D44;
+    --text-soft: #6B6B80;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--warm-white);
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: linear-gradient(170deg, var(--warm-white) 0%, var(--crystal) 40%, var(--warm-white) 70%, #FFF5F5 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(196,72,91,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(184,216,232,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes facetLight {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes beatTwice {
+    0%, 100% { transform: scale(1); }
+    18% { transform: scale(1.07); }
+    36% { transform: scale(1); }
+    54% { transform: scale(1.05); }
+    72% { transform: scale(1); }
+  }
+
+  @keyframes shimmer {
+    0% { opacity: 0; }
+    40% { opacity: 0.55; }
+    70% { opacity: 0.15; }
+    100% { opacity: 0.1; }
+  }
+
+  .crystal-icon {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    animation: beatTwice 1.6s ease-in-out 2.2s 2;
+  }
+
+  .crystal-icon svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 6px 25px rgba(196,72,91,0.35));
+  }
+
+  /* Facets light from the apex outward */
+  .crystal-icon .facet,
+  .crystal-icon .facet-edge {
+    opacity: 0;
+    animation: facetLight 0.5s ease-out forwards;
+  }
+  .crystal-icon .d0 { animation-delay: 0.35s; }
+  .crystal-icon .d1 { animation-delay: 0.52s; }
+  .crystal-icon .d2 { animation-delay: 0.69s; }
+  .crystal-icon .d3 { animation-delay: 0.86s; }
+  .crystal-icon .d4 { animation-delay: 1.03s; }
+  .crystal-icon .facet-edge { animation-delay: 1.45s; }
+
+  .crystal-icon .shimmer-facet {
+    opacity: 0;
+    animation: shimmer 2.4s ease-in-out 2.6s forwards;
+  }
+
+  /* Anyone with reduce-motion on still sees the finished stone */
+  @media (prefers-reduced-motion: reduce) {
+    .crystal-icon,
+    .crystal-icon .facet,
+    .crystal-icon .facet-edge,
+    .crystal-icon .shimmer-facet {
+      animation: none;
+      opacity: 1;
+    }
+    .crystal-icon .shimmer-facet { opacity: 0.12; }
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--dark);
+    animation: fadeUp 1s ease-out 0.2s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 span {
+    color: var(--heart);
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: var(--text-soft);
+    margin-top: 1rem;
+    letter-spacing: 0.02em;
+    animation: fadeUp 1s ease-out 0.4s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-line {
+    width: 60px;
+    height: 1px;
+    background: var(--heart-soft);
+    margin: 2rem auto;
+    animation: fadeUp 1s ease-out 0.6s both;
+  }
+
+  .hero-desc {
+    max-width: 580px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+    font-weight: 300;
+    animation: fadeUp 1s ease-out 0.8s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .problem {
+    padding: 5rem 2rem;
+    background: var(--dark);
+    color: white;
+    text-align: center;
+  }
+
+  .problem .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--heart-soft);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .problem h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    line-height: 1.3;
+    color: var(--crystal);
+  }
+
+  .problem p {
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    font-size: 1.05rem;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .stat-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.3rem;
+    max-width: 140px;
+    line-height: 1.4;
+  }
+
+  .journey {
+    padding: 5rem 2rem;
+    background: var(--warm-white);
+    text-align: center;
+  }
+
+  .journey .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--heart);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .journey h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    margin-bottom: 1rem;
+    color: var(--dark);
+  }
+
+  .journey-subtitle {
+    font-weight: 300;
+    color: var(--text-soft);
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+  }
+
+  .steps {
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 40px;
+    bottom: 40px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--heart-soft), var(--crystal-deep), var(--gold-soft));
+  }
+
+  .step {
+    text-align: left;
+  }
+
+  .step summary {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.1rem 0;
+    cursor: pointer;
+    list-style: none;
+    outline-offset: 4px;
+  }
+
+  .step summary::-webkit-details-marker { display: none; }
+
+  .step-dot {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    background: #FFF4F6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-dot svg {
+    width: 26px;
+    height: 24px;
+  }
+
+  .step summary h3 {
+    flex: 1;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--dark);
+    margin: 0;
+  }
+
+  .step-chevron {
+    width: 10px;
+    height: 10px;
+    border-right: 1.5px solid var(--crystal-deep);
+    border-bottom: 1.5px solid var(--crystal-deep);
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+    opacity: 0.55;
+    margin-right: 4px;
+  }
+
+  .step[open] .step-chevron { transform: rotate(-135deg); }
+
+  .step summary:hover h3 { color: var(--crystal-deep); }
+
+  .step-body {
+    padding: 0 0 1.4rem 4.5rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-soft);
+    line-height: 1.7;
+    animation: fadeUp 0.35s ease-out both;
+  }
+
+  @media (max-width: 600px) {
+    .step-body { padding-left: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .step-body { animation: none; }
+    .step-chevron { transition: none; }
+  }
+
+  .pilot {
+    padding: 5rem 2rem;
+    background: linear-gradient(170deg, #FFF5F5 0%, var(--warm-white) 50%, var(--crystal) 100%);
+    text-align: center;
+  }
+
+  .pilot .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--heart);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .pilot h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    margin-bottom: 2.5rem;
+    color: var(--dark);
+  }
+
+  .pilot-cards {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .pilot-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    flex: 1;
+    min-width: 260px;
+    max-width: 320px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.04);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .pilot-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+
+  .pilot-card .flag {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .pilot-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .pilot-card p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  .pilot-card .cause {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--heart);
+    padding: 0.3rem 0.8rem;
+    background: #FFF0F2;
+    border-radius: 20px;
+  }
+
+  .foundation {
+    padding: 5rem 2rem;
+    background: var(--dark);
+    color: white;
+    text-align: center;
+  }
+
+  /* A statement, not a quotation. Set like something carved, not said. */
+  .foundation .dedication {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.25rem, 3.4vw, 1.65rem);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.75;
+    letter-spacing: 0.015em;
+    color: rgba(255,255,255,0.88);
+  }
+
+  .foundation .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: var(--gold);
+    margin-top: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .foundation .subtitle {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.5rem;
+  }
+
+  .foundation .line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2rem auto;
+    opacity: 0.4;
+  }
+
+  .foundation .vision {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Email signup */
+  .signup {
+    padding: 5rem 2rem;
+    background: linear-gradient(170deg, var(--crystal) 0%, var(--warm-white) 50%, #FFF5F5 100%);
+    text-align: center;
+  }
+
+  .signup .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--heart);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .signup h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    margin-bottom: 1rem;
+    color: var(--dark);
+  }
+
+  .signup p {
+    font-weight: 300;
+    color: var(--text-soft);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .signup-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 460px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .signup-form input[type="email"] {
+    flex: 1;
+    min-width: 240px;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--crystal-deep);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--dark);
+    background: white;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .signup-form input[type="email"]::placeholder {
+    color: var(--text-soft);
+    font-weight: 300;
+  }
+
+  .signup-form input[type="email"]:focus {
+    border-color: var(--heart-soft);
+    box-shadow: 0 0 0 3px rgba(196,72,91,0.1);
+  }
+
+  .signup-form button {
+    padding: 0.9rem 2rem;
+    background: var(--heart);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .signup-form button:hover {
+    background: var(--heart-deep);
+    transform: translateY(-1px);
+  }
+
+  .signup-note {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-top: 1rem;
+    font-weight: 300;
+  }
+
+  .signup-success {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--heart);
+    font-style: italic;
+  }
+
+  .research-download {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(184,216,232,0.3);
+  }
+
+  .research-download p {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .research-download a {
+    display: inline-block;
+    padding: 0.7rem 1.8rem;
+    border: 1px solid var(--heart);
+    color: var(--heart);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .research-download a:hover {
+    background: var(--heart);
+    color: white;
+  }
+
+  .footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: var(--warm-white);
+  }
+
+  .footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1rem;
+    color: var(--text-soft);
+  }
+
+  .footer .crystal-small {
+    display: inline-block;
+    color: var(--heart);
+    margin: 0 0.2rem;
+  }
+
+  @media (max-width: 600px) {
+    .stats { gap: 2rem; }
+    .pilot-cards { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="crystal-icon">
+    <svg viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CrystalHeart: a faceted pink tourmaline heart, folded like paper, with an off-centre notch">
+      <!-- Pink tourmaline heart, cut flat like folded paper. -->
+      <!-- Eight facets converging on a single point: the pyramid inverted. -->
+      <!-- The notch sits right of centre and cuts deep. -->
+
+      <polygon class="facet d3" points="49,84 6,46 10,19"  fill="#A8384A"/>
+      <polygon class="facet d2" points="49,84 10,19 31,6"  fill="#C4485B"/>
+      <polygon class="facet d1" points="49,84 31,6 45,20"  fill="#E07A92"/>
+      <polygon class="facet d0" points="49,84 45,20 54,33" fill="#C4485B"/>
+      <polygon class="facet d1" points="49,84 54,33 61,17" fill="#A8384A"/>
+      <polygon class="facet d2" points="49,84 61,17 74,6"  fill="#E07A92"/>
+      <polygon class="facet d3" points="49,84 74,6 94,19"  fill="#C4485B"/>
+      <polygon class="facet d4" points="49,84 94,19 92,46" fill="#A8384A"/>
+
+      <!-- Creases -->
+      <path class="facet-edge" d="M49 84L10 19M49 84L31 6M49 84L45 20M49 84L54 33M49 84L61 17M49 84L74 6M49 84L94 19" stroke="#F4C0D1" stroke-width="0.5" opacity="0.55"/>
+
+      <!-- Outline -->
+      <polygon class="facet-edge" points="49,84 6,46 10,19 31,6 45,20 54,33 61,17 74,6 94,19 92,46" fill="none" stroke="#F4C0D1" stroke-width="0.7" stroke-linejoin="round"/>
+
+      <!-- Light catch -->
+      <polygon class="shimmer-facet" points="49,84 61,17 74,6" fill="white"/>
+      <polygon class="shimmer-facet" points="49,84 31,6 45,20" fill="white"/>
+    </svg>
+  </div>
+  <h1>Crystal<span>Heart</span></h1>
+  <p class="tagline">See through giving</p>
+  <div class="hero-line"></div>
+  <p class="hero-desc">
+    Every donation is a Beat. When enough Beats come together, they form a Heartbeat — one complete, traced journey from the hands that give to the life they touch. Not predicting outcomes — ensuring them.
+  </p>
+</section>
+
+<section class="problem">
+  <p class="label">The Mismatch</p>
+  <h2>Good intentions deserve visible outcomes</h2>
+  <p>
+    Millions of people donate with hope. But once money leaves their hands, it disappears into opaque systems. Donors don't know if their gift arrived. Charities lose trust they never broke. And the few who steal destroy faith for everyone.
+  </p>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number">$2.3T</div>
+      <div class="stat-desc">Donated globally in 2024 with limited traceability</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">1 in 5</div>
+      <div class="stat-desc">Donors report high trust in charities</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">53%</div>
+      <div class="stat-desc">More donations when nonprofits prove transparency</div>
+    </div>
+  </div>
+</section>
+
+<section class="journey">
+  <p class="label">How It Works</p>
+  <h2>Every donation is a Beat. Together, they form a Heartbeat.</h2>
+  <p class="journey-subtitle">Small gifts combine into one traceable impact — from the moment you give to the moment it matters.</p>
+
+  <div class="steps">
+
+    <details class="step" open>
+      <summary>
+        <span class="step-dot">
+          <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="49,84 6,46 10,19 31,6 45,20 54,33 61,17 74,6 94,19 92,46" fill="none" stroke="#C4485B" stroke-width="3" opacity="0.18"/>
+            <polygon points="49,84 45,20 54,33" fill="#C4485B"/>
+            <polygon points="49,84 54,33 61,17" fill="#A8384A"/>
+          </svg>
+        </span>
+        <h3>Your Beat begins</h3>
+        <span class="step-chevron"></span>
+      </summary>
+      <div class="step-body">You give any amount. £5, £50, £500. CrystalHeart records it as a Beat: one fold in a heart that isn't finished yet. Your Beat is yours, traceable from this moment on.</div>
+    </details>
+
+    <details class="step">
+      <summary>
+        <span class="step-dot">
+          <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="49,84 6,46 10,19 31,6 45,20 54,33 61,17 74,6 94,19 92,46" fill="none" stroke="#C4485B" stroke-width="3" opacity="0.18"/>
+            <polygon points="49,84 31,6 45,20" fill="#E07A92"/>
+            <polygon points="49,84 45,20 54,33" fill="#C4485B"/>
+            <polygon points="49,84 54,33 61,17" fill="#A8384A"/>
+            <polygon points="49,84 61,17 74,6" fill="#E07A92"/>
+          </svg>
+        </span>
+        <h3>Beats combine</h3>
+        <span class="step-chevron"></span>
+      </summary>
+      <div class="step-body">Your Beat joins others. When enough of them reach a threshold, say £120 for 12 malaria nets, a Heartbeat is born: one complete, funded impact. No single Beat is too small to count, because none of them works alone.</div>
+    </details>
+
+    <details class="step">
+      <summary>
+        <span class="step-dot">
+          <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="49,84 6,46 10,19 31,6 45,20 54,33 61,17 74,6 94,19 92,46" fill="none" stroke="#C4485B" stroke-width="3" opacity="0.18"/>
+            <polygon points="49,84 10,19 31,6" fill="#C4485B"/>
+            <polygon points="49,84 31,6 45,20" fill="#E07A92"/>
+            <polygon points="49,84 45,20 54,33" fill="#C4485B"/>
+            <polygon points="49,84 54,33 61,17" fill="#A8384A"/>
+            <polygon points="49,84 61,17 74,6" fill="#E07A92"/>
+            <polygon points="49,84 74,6 94,19" fill="#C4485B"/>
+          </svg>
+        </span>
+        <h3>You follow the Heartbeat</h3>
+        <span class="step-chevron"></span>
+      </summary>
+      <div class="step-body">Updates as the money moves, the way you follow a parcel. Each operational step is logged and timestamped, so you see where your Beat is now, not only where it ended up.</div>
+    </details>
+
+    <details class="step">
+      <summary>
+        <span class="step-dot">
+          <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="49,84 6,46 10,19" fill="#A8384A"/>
+            <polygon points="49,84 10,19 31,6" fill="#C4485B"/>
+            <polygon points="49,84 31,6 45,20" fill="#E07A92"/>
+            <polygon points="49,84 45,20 54,33" fill="#C4485B"/>
+            <polygon points="49,84 54,33 61,17" fill="#A8384A"/>
+            <polygon points="49,84 61,17 74,6" fill="#E07A92"/>
+            <polygon points="49,84 74,6 94,19" fill="#C4485B"/>
+            <polygon points="49,84 94,19 92,46" fill="#A8384A"/>
+          </svg>
+        </span>
+        <h3>Proof of impact</h3>
+        <span class="step-chevron"></span>
+      </summary>
+      <div class="step-body">Photos, receipts, confirmation from the ground. Not a thank-you note saying your gift made a difference, but evidence showing exactly what it bought and who received it.</div>
+    </details>
+
+    <details class="step">
+      <summary>
+        <span class="step-dot">
+          <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="49,84 6,46 10,19" fill="#A8384A"/>
+            <polygon points="49,84 10,19 31,6" fill="#C4485B"/>
+            <polygon points="49,84 31,6 45,20" fill="#E07A92"/>
+            <polygon points="49,84 45,20 54,33" fill="#C4485B"/>
+            <polygon points="49,84 54,33 61,17" fill="#A8384A"/>
+            <polygon points="49,84 61,17 74,6" fill="#E07A92"/>
+            <polygon points="49,84 74,6 94,19" fill="#C4485B"/>
+            <polygon points="49,84 94,19 92,46" fill="#A8384A"/>
+            <path d="M49 84L10 19M49 84L31 6M49 84L45 20M49 84L54 33M49 84L61 17M49 84L74 6M49 84L94 19" stroke="#F4C0D1" stroke-width="1.6" opacity="0.7"/>
+          </svg>
+        </span>
+        <h3>The Heartbeat closes</h3>
+        <span class="step-chevron"></span>
+      </summary>
+      <div class="step-body">Every donor who contributed a Beat receives the same closing message, whether they gave £5 or £500. The heart is folded, whole, and visible all the way through. That is what we mean by crystal.</div>
+    </details>
+
+  </div>
+</section>
+
+<section class="pilot">
+  <p class="label">The Pilot</p>
+  <h2>Two countries. Two contexts. One trust layer.</h2>
+
+  <div class="pilot-cards">
+    <div class="pilot-card">
+      <div class="flag">🇧🇴</div>
+      <h3>Bolivia</h3>
+      <p>The origin story. Launching in Santa Cruz through a foundation born from personal loss — where giving starts at home and accountability starts with us.</p>
+      <span class="cause">Children & Health</span>
+    </div>
+    <div class="pilot-card">
+      <div class="flag">🇧🇷</div>
+      <h3>Brazil</h3>
+      <p>The second context. Testing CrystalHeart in a larger, more complex system — proving the mechanism works beyond one community.</p>
+      <span class="cause">Community Impact</span>
+    </div>
+  </div>
+</section>
+
+<section class="foundation">
+  <p class="dedication">
+    What we have was never ours to accumulate.<br>
+    Giving is how it keeps moving.
+  </p>
+  <div class="name">In Loving Memory Foundation</div>
+  <p class="subtitle">Powered by CrystalHeart</p>
+  <div class="line"></div>
+  <p class="vision">
+    A foundation for anyone who has lost someone and wants to turn grief into good. Because the best way to honour a life is to change another one.
+  </p>
+</section>
+
+<section class="signup" id="signup">
+  <p class="label">Be Part of It</p>
+  <h2>The first Heartbeat is coming</h2>
+  <p>Sign up to follow CrystalHeart's journey from concept to first impact. Be among the first to see where a Beat can go.</p>
+  <div id="signup-form-container">
+    <form class="signup-form" id="crystalheart-form" action="https://formspree.io/f/mzezazga" method="POST">
+      <input type="email" name="email" placeholder="your@email.com" required>
+      <button type="submit">Join the Beat</button>
+    </form>
+    <p class="signup-note">No spam. Just milestones that matter.</p>
+  </div>
+  <p class="signup-success" id="signup-thanks">Your Beat is registered. Welcome to the journey. 💗</p>
+  <div class="research-download">
+    <p>Why does donation transparency matter? We researched 10 platforms across 4 continents to find out.</p>
+    <a href="CrystalHeart-Market-Research-2026.pdf" target="_blank">Download our Market Research 📊</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Built with love <span class="crystal-small">◆</span> by Jackie Ascarrunz <span class="crystal-small">◆</span> 2026</p>
+</footer>
+
+<script src="https://formspree.io/js/formbutton-v1.min.js" defer></script>
+<script>
+  window.formbutton=window.formbutton||function(){(formbutton.q=formbutton.q||[]).push(arguments)};
+  formbutton("create", {
+    action: "https://formspree.io/f/mzezazga",
+    title: "Send us a message",
+    buttonText: "💗",
+    fields: [
+      { 
+        type: "email", 
+        label: "Email:", 
+        name: "email",
+        required: true,
+        placeholder: "your@email.com"
+      },
+      {
+        type: "textarea",
+        label: "Message:",
+        name: "message",
+        placeholder: "What's on your mind?",
+      },
+      { type: "submit", value: "Send message" }      
+    ],
+    styles: {
+      title: {
+        backgroundColor: "#C4485B"
+      },
+      button: {
+        backgroundColor: "#C4485B"
+      }
+    }
+  });
+</script>
+<script>
+document.getElementById('crystalheart-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var form = this;
+  var data = new FormData(form);
+  fetch(form.action, {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  }).then(function(response) {
+    if (response.ok) {
+      document.getElementById('signup-form-container').style.display = 'none';
+      document.getElementById('signup-thanks').style.display = 'block';
+    }
+  });
+});
+</script>
+</body>
+</html>
