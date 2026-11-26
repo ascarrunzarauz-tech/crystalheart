@@ -1,6 +1,6 @@
 {
   // Static site. No build step: everything in public/ is served as-is.
-  "name": "crystalheart-site",
+  "name": "crystalheart",
   "compatibility_date": "2026-11-26",
   "assets": {
     "directory": "./public",
