@@ -25,8 +25,8 @@ confirmation, whether they gave £5 or £500.
 The public concept site. Plain HTML and CSS, no build step, deployed on Cloudflare Pages.
 
 ```
-index.html     the concept page
-favicon.svg    the mark at small sizes
+public/index.html     the concept page
+public/favicon.svg    the mark at small sizes
 ```
 
 ## Status
